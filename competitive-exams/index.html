@@ -38,8 +38,20 @@
         <h1 data-en="Government Jobs &amp; Competitive Exams" data-ta="அரசுப் பணிகள் &amp; போட்டித் தேர்வுகள்">Government Jobs &amp; Competitive Exams</h1>
         <p class="hero-subtitle" data-en="Explore government examinations, understand eligibility, prepare with structured materials and discover your career opportunities." data-ta="உங்கள் கல்வித் தகுதிக்கு ஏற்ப அரசுப் போட்டித் தேர்வுகளை அறிந்துகொண்டு, பாடத்திட்டம், மாதிரித் தேர்வு மற்றும் வழிகாட்டல்களுடன் தயாராகுங்கள்.">Explore government examinations, understand eligibility, prepare with structured materials and discover your career opportunities.</p>
         <div class="hero-search-bar">
-          <input type="search" id="examSearchInput" data-ph-en="Search exams, job posts, or authorities (e.g., TNPSC, VAO, SSC CGL, Nurse)..." data-ph-ta="தேர்வு, பதவி அல்லது வாரியத்தைத் தேடுங்கள் (எ.கா., TNPSC, VAO, SSC)..." placeholder="Search exams, job posts, or authorities (e.g., TNPSC, VAO, SSC CGL, Nurse)..." />
+          <input type="search" id="examSearchInput" autocomplete="off" data-ph-en="Search exams, job posts, or authorities (e.g., TNPSC, VAO, SSC CGL, Nurse)..." data-ph-ta="தேர்வு, பதவி அல்லது வாரியத்தைத் தேடுங்கள் (எ.கா., TNPSC, VAO, SSC)..." placeholder="Search exams, job posts, or authorities (e.g., TNPSC, VAO, SSC CGL, Nurse)..." />
+          <button type="button" class="search-clear-btn" id="examSearchClear" aria-label="Clear search" title="Clear search" hidden>×</button>
           <button type="button" class="btn btn-accent" id="examSearchBtn" data-en="Find Exams" data-ta="தேடு">Find Exams</button>
+        </div>
+        <div class="suggested-searches" id="suggestedSearches">
+          <span class="suggest-label" data-en="Popular:" data-ta="பிரபலம்:">Popular:</span>
+          <button type="button" class="suggest-chip" data-suggest="TNPSC">TNPSC</button>
+          <button type="button" class="suggest-chip" data-suggest="Group 4">Group 4</button>
+          <button type="button" class="suggest-chip" data-suggest="SSC CGL">SSC CGL</button>
+          <button type="button" class="suggest-chip" data-suggest="Railway NTPC">Railway NTPC</button>
+          <button type="button" class="suggest-chip" data-suggest="Police SI">Police SI</button>
+          <button type="button" class="suggest-chip" data-suggest="10th Pass">10th Pass</button>
+          <button type="button" class="suggest-chip" data-suggest="12th Pass">12th Pass</button>
+          <button type="button" class="suggest-chip" data-suggest="Banking">Banking</button>
         </div>
         <div class="hero-stats">
           <div class="hero-stat"><strong id="statExamCount">20+</strong><span data-en="Detailed Exam Guides" data-ta="விரிவான வழிகாட்டிகள்">Detailed Exam Guides</span></div>
@@ -47,6 +59,21 @@
           <div class="hero-stat"><strong>EN / தமிழ்</strong><span data-en="Bilingual Support" data-ta="இருமொழி ஆதரவு">Bilingual Support</span></div>
           <div class="hero-stat"><strong>100%</strong><span data-en="Official Source Links" data-ta="அதிகாரப்பூர்வ இணைப்புகள்">Official Source Links</span></div>
         </div>
+      </div>
+    </section>
+
+    <!-- LIVE SEARCH RESULTS SECTION (SHOWN RIGHT BELOW HERO WHEN SEARCHING) -->
+    <section class="section section-search-results" id="searchResultsSection" hidden>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-en="Search Results" data-ta="தேடல் முடிவுகள்">Search Results</span>
+            <h2 class="section-title" id="searchResultsHeading">Matching Examinations</h2>
+            <p class="section-desc" id="searchSuggestionNote" hidden></p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="resetSearchBtn" data-en="Reset Search" data-ta="தேடலை மீட்டமை">Reset Search</button>
+        </div>
+        <div class="exam-grid" id="searchResultsGrid"></div>
       </div>
     </section>
 
